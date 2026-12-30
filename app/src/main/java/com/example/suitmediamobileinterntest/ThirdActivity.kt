@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.doOnLayout
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -51,17 +52,30 @@ class ThirdActivity : AppCompatActivity() {
         binding.rvUsers.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
-                if (dy <= 0 || isLoading) return
+                checkLoadMore()
+            }
 
-                val totalItemCount = layoutManager.itemCount
-                val lastVisible = layoutManager.findLastVisibleItemPosition()
-                if (lastVisible >= totalItemCount - 2 && currentPage < totalPages) {
-                    loadUsers(page = currentPage + 1, isRefresh = false)
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                super.onScrollStateChanged(recyclerView, newState)
+                if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                    checkLoadMore()
                 }
             }
         })
 
         loadUsers(page = 1, isRefresh = true)
+    }
+
+    private fun checkLoadMore() {
+        if (isLoading || currentPage >= totalPages) return
+        val layoutManager = binding.rvUsers.layoutManager as? LinearLayoutManager ?: return
+        val totalItemCount = layoutManager.itemCount
+        if (totalItemCount == 0) return
+
+        val lastVisible = layoutManager.findLastVisibleItemPosition()
+        if (lastVisible >= totalItemCount - 2 || !binding.rvUsers.canScrollVertically(1)) {
+            loadUsers(page = currentPage + 1, isRefresh = false)
+        }
     }
 
     private fun loadUsers(page: Int, isRefresh: Boolean) {
@@ -88,6 +102,7 @@ class ThirdActivity : AppCompatActivity() {
 
                 binding.tvEmptyState.visibility =
                     if (adapter.itemCount == 0) View.VISIBLE else View.GONE
+                binding.rvUsers.doOnLayout { checkLoadMore() }
             } catch (e: Exception) {
                 Toast.makeText(
                     this@ThirdActivity,
