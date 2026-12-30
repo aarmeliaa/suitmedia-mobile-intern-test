@@ -58,9 +58,9 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-//            val intent = Intent(this, SecondActivity::class.java).apply {
-//                putExtra(SecondActivity.EXTRA_NAME, name)
-//            }
+            val intent = Intent(this, SecondActivity::class.java).apply {
+                putExtra(SecondActivity.EXTRA_NAME, name)
+            }
             startActivity(intent)
         }
     }
