@@ -1,20 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="@drawable/bg_first_screen"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/poppins_semibold"
-        android:text="Hello World!"
+    <ImageView
+        android:id="@+id/ivProfilePhoto"
+        android:layout_width="116dp"
+        android:layout_height="116dp"
+        android:contentDescription="Profile photo"
+        android:src="@drawable/btn_add_photo"
+        app:layout_constraintBottom_toTopOf="@+id/etName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.47"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <EditText
+        android:id="@+id/etName"
+        style="@style/TextStyle.H3"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="58dp"
+        android:background="@drawable/bg_input_white"
+        android:gravity="center_vertical"
+        android:hint="Name"
+        android:inputType="textPersonName|textCapWords"
+        android:paddingStart="20dp"
+        android:paddingTop="0dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="0dp"
+        android:singleLine="true"
+        android:textColorHint="@color/text_hint_36"
+        app:layout_constraintBottom_toTopOf="@+id/etPalindrome"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivProfilePhoto" />
+
+    <EditText
+        android:id="@+id/etPalindrome"
+        style="@style/TextStyle.H3"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="22dp"
+        android:background="@drawable/bg_input_white"
+        android:gravity="center_vertical"
+        android:hint="Palindrome"
+        android:inputType="text"
+        android:paddingStart="20dp"
+        android:paddingTop="0dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="0dp"
+        android:singleLine="true"
+        android:textColorHint="@color/text_hint_36"
+        app:layout_constraintBottom_toTopOf="@+id/btnCheck"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etName" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCheck"
+        style="@style/TextStyle.Button"
+        android:layout_width="0dp"
+        android:layout_height="41dp"
+        android:layout_marginTop="45dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="CHECK"
+        app:backgroundTint="@color/primary_button"
+        app:cornerRadius="12dp"
+        app:layout_constraintBottom_toTopOf="@+id/btnNext"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etPalindrome" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNext"
+        style="@style/TextStyle.Button"
+        android:layout_width="0dp"
+        android:layout_height="41dp"
+        android:layout_marginTop="15dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="NEXT"
+        app:backgroundTint="@color/primary_button"
+        app:cornerRadius="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/btnCheck" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

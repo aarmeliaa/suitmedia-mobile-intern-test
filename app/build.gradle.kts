@@ -5,12 +5,12 @@ plugins {
 android {
     namespace = "com.example.suitmediamobileinterntest"
     compileSdk {
-        version = release(34)
+        version = release(36)
     }
 
     defaultConfig {
         applicationId = "com.example.suitmediamobileinterntest"
-        minSdk = 21
+        minSdk = 23
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
