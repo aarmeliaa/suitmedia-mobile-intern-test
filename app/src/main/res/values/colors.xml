@@ -2,4 +2,8 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="text_dark">#04021D</color>
+    <color name="text_dark_60">#99686777</color>
+    <color name="text_hint_36">#5C686777</color>
+    <color name="primary_button">#2B637B</color>
 </resources>

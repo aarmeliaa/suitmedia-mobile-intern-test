@@ -6,4 +6,49 @@
     </style>
 
     <style name="Theme.SuitmediaMobileInternTest" parent="Base.Theme.SuitmediaMobileInternTest" />
+
+    <!-- Title / H1: Selected User Name (Poppins SemiBold 24sp) -->
+    <style name="TextStyle.H1" parent="TextAppearance.AppCompat">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/text_dark</item>
+        <item name="android:lineSpacingExtra">4sp</item>
+    </style>
+
+    <!-- Title / H2: AppBar Title ("Second Screen", "Third Screen") & "John Doe" (Poppins SemiBold 18sp) -->
+    <style name="TextStyle.H2" parent="TextAppearance.AppCompat">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/text_dark</item>
+    </style>
+
+    <!-- Title / H3: Input Field & Nama User di List (Poppins Medium 16sp) -->
+    <style name="TextStyle.H3" parent="TextAppearance.AppCompat">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/text_dark</item>
+    </style>
+
+    <!-- Button Label: "CHECK", "NEXT", "Choose a User" (Poppins Medium 14sp) -->
+    <style name="TextStyle.Button" parent="TextAppearance.AppCompat.Button">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Body Small: "Welcome" (Poppins Regular 12sp) -->
+    <style name="TextStyle.Caption" parent="TextAppearance.AppCompat">
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_dark</item>
+    </style>
+
+    <!-- Email User di List: Uppercase (Poppins Medium 10sp) -->
+    <style name="TextStyle.Email" parent="TextAppearance.AppCompat">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/text_dark_60</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
 </resources>
